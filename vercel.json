@@ -1,0 +1,83 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
+    {
+      "source": "/(aim-maps|aim-viewmodel|aim-audio|aim-agents|aim-ads|aim-impact|aim-occlusion|aim-sprays|aim-tracers|aim-ui|aim-weapons|media|basis|local)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/:path*.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/:path*.mjs",
+      "headers": [
+        { "key": "Content-Type", "value": "text/javascript; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/:path*.wasm",
+      "headers": [
+        { "key": "Content-Type", "value": "application/wasm" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/:path*.glb",
+      "headers": [
+        { "key": "Content-Type", "value": "model/gltf-binary" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/:path*.ktx2",
+      "headers": [
+        { "key": "Content-Type", "value": "image/ktx2" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/aim/studio",
+      "destination": "/studio/",
+      "permanent": false
+    }
+  ],
+  "cleanUrls": false,
+  "outputDirectory": "public",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/prod-api/api/v1/public/val/aimlab/pw/covers/default-arena.jpg",
+      "destination": "/local/training-range-thumb.png"
+    },
+    {
+      "source": "/prod-api/api/v1/public/val/aimlab/pw/covers/default-arena-s.jpg",
+      "destination": "/local/training-range-thumb.png"
+    },
+    {
+      "source": "/prod-api/api/v1/public/val/aimlab/plays/:path*",
+      "destination": "/api/plays"
+    }
+  ]
+}

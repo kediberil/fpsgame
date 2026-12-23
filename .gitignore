@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/.gitattributes
+!/public/
+!/public/**
+!/api/
+!/api/**
+!/vercel.json
+!/README.md
+!/preview.mjs
+public/vercel.json
+public/netlify.toml
+public/_headers
+public/_redirects
+public/studio/__test*
+.vercel
+.env*
