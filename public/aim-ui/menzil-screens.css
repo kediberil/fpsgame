@@ -5,7 +5,7 @@
   z-index: 2147482900;
   display: flex;
   flex-direction: column;
-  background: #0a0910 url("/aim-ui/menzil-bg.jpg") center center / cover no-repeat;
+  background: #0a0910 url("/local/loading/maps/ascent.cover.webp") center center / cover no-repeat;
   color: #f4f5f8;
   font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
   user-select: none;
