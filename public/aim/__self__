@@ -1127,7 +1127,7 @@ module.exports = { join: (...a) => a.join("/") };
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0F1428">
-  <title>open-aim</title>
+  <title>MENZİL</title>
   <script defer src="/_assets/r20261021-1/js/dom-work.js"></script>
   <script type="module" crossorigin src="/i18n/runtime.r20261021-1.mjs"></script>
   <script defer src="/_assets/r20261021-1/js/account.js"></script>
@@ -7049,7 +7049,7 @@ html[data-aim-update-available] .es-bar-updates::after {
   .aimweb-row { flex-direction: column; align-items: flex-start; }
   .aimweb-control { width: 100%; }
 }
-</style></head>
+</style><link rel="stylesheet" href="/aim-ui/menzil-home.css"><script defer src="/aim-ui/menzil-home.js"></script></head>
 <body>
   <div id="app"></div>
   <aside class="aim-game-credit" aria-label="Liên hệ hỗ trợ">
