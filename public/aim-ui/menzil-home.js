@@ -188,7 +188,11 @@
         openLobbyTab(/valorant/i);
       } else if (action === "inventory") {
         hideHome();
-        openLobbyTab(/^(collection|koleksiyon)$/i);
+        if (window.__menzilInventory) {
+          window.__menzilInventory.open();
+        } else {
+          openLobbyTab(/^(collection|koleksiyon)$/i);
+        }
       } else if (action === "settings") {
         hideHome();
         openLobbyTab(/^(settings|ayarlar)$/i);
