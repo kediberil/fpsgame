@@ -45,8 +45,14 @@
     return { runs, scenarios: 94, best, level };
   };
 
-  // Click real openVaim welcome button ("Enter lobby" / "Lobiye gir") if present
+  // Close & dismiss real openVaim welcome <dialog> (#aim-web-home) if present
   const dismissWelcomeAndEnterLobby = () => {
+    const dlg = document.getElementById("aim-web-home");
+    if (dlg) {
+      try { if (typeof dlg.close === "function" && dlg.open) dlg.close(); } catch {}
+      dlg.removeAttribute("open");
+      dlg.style.display = "none";
+    }
     const buttons = Array.from(document.querySelectorAll("button, a"));
     const enterBtn = buttons.find((el) =>
       /^(enter lobby|lobiye gir)$/i.test((el.textContent || "").trim())

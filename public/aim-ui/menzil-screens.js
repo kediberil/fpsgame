@@ -592,9 +592,11 @@
       const btn = e.target.closest("button");
       if (!btn || btn.closest("#menzil-home, #menzil-inventory, #menzil-agent-select")) return;
       const text = (btn.textContent || "").trim();
+      const inTopNav = !!btn.closest(".hall-topnav, .es-bar, [role='tablist']");
       const isStart =
         btn.classList.contains("es-ml-go") ||
-        /^(start training|antrenmanı başlat)$/i.test(text);
+        /^(start training|antrenmanı başlat)$/i.test(text) ||
+        (!inTopNav && /^(play|oyna)$/i.test(text));
       if (!isStart) return;
       e.preventDefault();
       e.stopImmediatePropagation();
