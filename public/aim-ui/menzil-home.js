@@ -225,7 +225,11 @@
     };
 
     mountLobbyHomeBtn();
-    const mo = new MutationObserver(() => mountLobbyHomeBtn());
+    dismissWelcomeAndEnterLobby();
+    const mo = new MutationObserver(() => {
+      mountLobbyHomeBtn();
+      if (document.getElementById("aim-web-home")) dismissWelcomeAndEnterLobby();
+    });
     mo.observe(document.body, { childList: true, subtree: true });
 
     window.__menzilHome = { show: showHome, hide: hideHome };
